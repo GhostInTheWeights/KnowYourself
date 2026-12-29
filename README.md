@@ -1,4 +1,4 @@
-# Jyotish Reader: birth chart, transits and rashifal
+# Astrology: birth chart, transits and rashifal
 
 A small local web app that combines two earlier tools: the **Janam Kundli** app (birth details to chart and predictions) and the **Gochara** transit reader. It has three tabs:
 
@@ -21,7 +21,7 @@ Built by [Sudarshan](https://www.instagram.com/extraterostrial).
 ## How to use it
 
 **Step 1: Generate your birth chart**
-1. On **Birth chart**, enter your date, time and place of birth. If your town is not in the list, pick the nearest listed city or tick the box to enter coordinates.
+1. On **Birth chart**, enter your date, time and place of birth. For the place, type a few letters and pick from the suggestions: every Indian taluk or sub-district listed by GeoNames, and cities of 50,000 or more people abroad. If yours is missing, pick the nearest town or tick the box to enter coordinates.
 2. Click **Generate birth chart**. The app calculates every planet; you never enter planets yourself.
 3. Switch between **North Indian** and **South Indian** above the chart. Every house is titled House 1 to House 12, and **How to read the chart** explains each one.
 4. Your details are saved in this browser, so next time the chart is already there.
@@ -45,6 +45,7 @@ Built by [Sudarshan](https://www.instagram.com/extraterostrial).
 - **Rahu / Ketu**: the mean lunar node, which is always retrograde. Some apps show the "true" node instead, which can differ by up to about 1.5°.
 - **Chiron and asteroids**: NASA JPL Horizons positions every 10 days, interpolated.
 - **Lilith**: the mean lunar apogee (mean Black Moon Lilith). **North / South Node**: same as Rahu / Ketu.
+- **Places**: [GeoNames](https://www.geonames.org/) (CC BY 4.0), trimmed into `places/` by `tools/build_places.py`. The lists load only when the place box is used.
 - **Houses**: whole-sign, counted from the ascendant sign calculated from your birth time and place.
 
 **Accuracy check** against published Lahiri dates:
@@ -74,4 +75,4 @@ These all agree to within minutes, which is far finer than needed to place a pla
 
 ## Note
 
-The readings are traditional Vedic astrology (Jyotish) interpretations, offered for reflection. They are not certain predictions, and they are not medical, financial or legal advice.
+The readings are traditional Vedic astrology interpretations, offered for reflection. They are not certain predictions, and they are not medical, financial or legal advice.

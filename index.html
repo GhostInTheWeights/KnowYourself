@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jyotish Reader</title>
+<title>Astrology: birth chart, transits and rashifal</title>
+<meta name="theme-color" content="#1c1147">
 <meta name="description" content="Free Vedic birth chart from your date, time and place of birth, with a plain-language reading, transits and rashifal.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="kundli.css">
 </head>
 <body>
 <header id="top">
-  <div class="brand">☉ Jyotish <span class="muted">· birth chart, transits and rashifal</span></div>
+  <div class="brand"><span class="sun" aria-hidden="true">☉</span> Astrology <span class="muted">· birth chart, transits and rashifal</span></div>
   <nav class="seg" id="tabs" aria-label="Views">
     <a href="#birth-chart" id="nav-birth-chart">Birth chart</a>
     <a href="#transits" id="nav-transits">Transits</a>
@@ -32,8 +33,11 @@
         </div>
         <div class="field" id="place-field">
           <label class="label" for="f-place">Place of birth</label>
-          <input type="text" id="f-place" list="city-list" autocomplete="off" placeholder="Start typing a city">
-          <datalist id="city-list"></datalist>
+          <div class="combo">
+            <input type="text" id="f-place" role="combobox" aria-expanded="false" aria-controls="place-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a taluk, town or city">
+            <ul id="place-list" role="listbox" aria-label="Matching places" hidden></ul>
+          </div>
+          <p class="note" id="place-status" role="status"></p>
         </div>
         <label class="check"><input type="checkbox" id="f-manual"> My place is not in the list</label>
         <div id="manual-fields" hidden>
@@ -102,7 +106,7 @@
       </section>
     </div>
   </div>
-  <p class="disclaimer muted">Astrology is a tradition, not a science. These readings are offered for reflection, not as certain predictions or as medical, financial or legal advice.</p>
+  <p class="disclaimer muted">Astrology is a tradition, not a science. These readings are offered for reflection, not as certain predictions or as medical, financial or legal advice. Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>
 </main>
 
 <!-- ============ Tab 2: Transits (Gochara house-by-house reader) ============ -->
@@ -189,7 +193,7 @@
       <div id="houses"></div>
     </div>
 
-    <p class="disclaimer muted">These are traditional Vedic astrology (Jyotish) interpretations offered for reflection. They are not certain predictions and are not medical, financial or legal advice.</p>
+    <p class="disclaimer muted">These are traditional Vedic astrology interpretations offered for reflection. They are not certain predictions and are not medical, financial or legal advice.</p>
   </section>
   </div>
 </main>
@@ -236,6 +240,7 @@
 <script src="app.js"></script>
 <script src="asteroids.js"></script>
 <script src="points.js"></script>
+<script src="places.js"></script>
 <script src="kundli.js"></script>
 </body>
 </html>

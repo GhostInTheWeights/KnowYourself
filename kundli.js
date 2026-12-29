@@ -124,7 +124,8 @@
         return "<tr" + (now >= d.from && now < d.to ? " class='now'" : "") + "><td>" + d.lord + "</td><td>" + fmtDate(d.from) + "</td><td>" + fmtDate(d.to) + "</td><td class='num'>" + ((d.to - d.from) / YEAR_MS).toFixed(1) + "</td></tr>";
       }).join("") + "</tbody>";
   }
-  function findCity(text) { var q = text.trim().toLowerCase(); if (!q) return null; return CITIES.filter(function (c) { return c.name.toLowerCase() === q; })[0] || CITIES.filter(function (c) { return c.name.toLowerCase().indexOf(q) === 0; })[0] || null; }
+  function legacyCity(text) { var q = text.trim().toLowerCase(); return CITIES.filter(function (c) { return c.name.toLowerCase() === q; })[0] || null; }
+  function findCity(text) { return Places.resolve(text) || legacyCity(text); }
   function readForm() {
     var d = $("f-date").value, tm = $("f-time").value;
     if (!d || !tm) return { error: "Enter the date and time of birth." };
@@ -135,8 +136,10 @@
       if (Math.abs(lat) > 66) return { error: "Latitude must be between -66 and 66 for the ascendant to be reliable." };
     } else {
       var c = findCity($("f-place").value);
-      if (!c) return { error: "Choose a place from the list, or tick the box to enter coordinates." };
-      $("f-place").value = c.name; lat = c.lat; lon = c.lon; tz = c.tz;
+      if (!c) return { error: "Choose your place of birth from the suggestions, or tick the box to enter coordinates." };
+      if (Math.abs(c.lat) > 66) return { error: "That place is too far north or south for the ascendant to be reliable." };
+      $("f-place").value = c.label || c.name; Places.pick({ label: c.label || c.name, lat: c.lat, lon: c.lon, tz: c.tz });
+      state.place = { label: c.label || c.name, lat: c.lat, lon: c.lon, tz: c.tz }; lat = c.lat; lon = c.lon; tz = c.tz;
     }
     return { utc: localToUtc(dp[0], dp[1], dp[2], tp[0], tp[1], tz, off), lat: lat, lon: lon };
   }
@@ -157,8 +160,8 @@
   }
   // Form field ids. (The artifact reused the name FIELDS for career fields, which broke saving; kept separate here.)
   var FORM_FIELDS = ["f-name","f-date","f-time","f-place","f-lat","f-lon","f-off"];
-  function save() { try { var o = { manual: $("f-manual").checked }; FORM_FIELDS.forEach(function (id) { o[id] = $(id).value; }); localStorage.setItem("kundli-birth", JSON.stringify(o)); } catch (e) {} }
-  function load() { try { var o = JSON.parse(localStorage.getItem("kundli-birth") || "null"); if (!o || !o["f-date"]) return false; FORM_FIELDS.forEach(function (id) { $(id).value = o[id] || ""; }); $("f-manual").checked = !!o.manual; return true; } catch (e) { return false; } }
+  function save() { try { var o = { manual: $("f-manual").checked, place: $("f-manual").checked ? null : state.place }; FORM_FIELDS.forEach(function (id) { o[id] = $(id).value; }); localStorage.setItem("kundli-birth", JSON.stringify(o)); } catch (e) {} }
+  function load() { try { var o = JSON.parse(localStorage.getItem("kundli-birth") || "null"); if (!o || !o["f-date"]) return false; FORM_FIELDS.forEach(function (id) { $(id).value = o[id] || ""; }); $("f-manual").checked = !!o.manual; if (o.place && o.place.tz) Places.pick(o.place); return true; } catch (e) { return false; } }
   function syncManual() { var m = $("f-manual").checked; $("manual-fields").hidden = !m; $("place-field").hidden = m; }
 
   // ---- the 20-point breakdown (points.js) --------------------------------
@@ -623,9 +626,16 @@
     });
     window.scrollTo(0, 0);
   }
-  $("city-list").innerHTML = CITIES.map(function (c) { return '<option value="' + esc(c.name) + '">'; }).join("");
+  var placeBox = Places.attach($("f-place"), $("place-list"), $("place-status"));
   $("t-month").innerHTML = MONTHS.map(function (m, i) { return '<option value="' + i + '">' + m + '</option>'; }).join("");
-  $("birth-form").addEventListener("submit", function (e) { e.preventDefault(); if (draw()) { save(); $("k-result").scrollIntoView({ behavior: "smooth", block: "start" }); } });
+  $("birth-form").addEventListener("submit", function (e) { 
+    e.preventDefault();
+    function go() { if (draw()) { save(); $("k-result").scrollIntoView({ behavior: "smooth", block: "start" }); return true; } return false; }
+    if ($("f-manual").checked || !$("f-place").value.trim() || findCity($("f-place").value)) return go();
+    // Typed but not picked: look it up, and show the choices when it could be more than one place.
+    function after() { if (!go() && !findCity($("f-place").value)) { $("f-place").focus(); placeBox.show(); } }
+    Places.load().then(after, after);
+  });
   $("f-manual").addEventListener("change", syncManual);
   $("rashi-grid").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; state.rashi = +b.getAttribute("data-rashi"); renderTransits(); });
   ["day", "month", "year"].forEach(function (m) { $("mode-" + m).addEventListener("click", function () { TR.mode = m; renderTransits(); }); });
