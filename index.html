@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyotish Reader</title>
+<meta name="description" content="Free Vedic birth chart from your date, time and place of birth, with a plain-language reading, transits and rashifal.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kundli.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">☉ Jyotish <span class="muted">· birth chart, transits and rashifal</span></div>
+  <nav class="seg" id="tabs" aria-label="Views">
+    <a href="#birth-chart" id="nav-birth-chart">Birth chart</a>
+    <a href="#transits" id="nav-transits">Transits</a>
+    <a href="#rashifal" id="nav-rashifal">Rashifal</a>
+  </nav>
+  <a class="by" href="https://www.instagram.com/extraterostrial?jplx=MTIxa3E0NW9iZDliOA==" target="_blank" rel="noopener noreferrer">Built by Sudarshan</a>
+</header>
+
+<!-- ============ Tab 1: Birth chart (birth details → chart, dasha, predictions) ============ -->
+<main id="tab-birth-chart" class="k">
+  <div class="cols">
+    <section class="panel" aria-labelledby="form-h">
+      <h2 id="form-h">Birth details</h2>
+      <form id="birth-form" novalidate>
+        <div class="field"><label class="label" for="f-name">Name</label><input type="text" id="f-name" autocomplete="off" maxlength="40"></div>
+        <div class="row2">
+          <div class="field"><label class="label" for="f-date">Date of birth</label><input type="date" id="f-date" required></div>
+          <div class="field"><label class="label" for="f-time">Time of birth</label><input type="time" id="f-time" required></div>
+        </div>
+        <div class="field" id="place-field">
+          <label class="label" for="f-place">Place of birth</label>
+          <input type="text" id="f-place" list="city-list" autocomplete="off" placeholder="Start typing a city">
+          <datalist id="city-list"></datalist>
+        </div>
+        <label class="check"><input type="checkbox" id="f-manual"> My place is not in the list</label>
+        <div id="manual-fields" hidden>
+          <div class="row3">
+            <div class="field"><label class="label" for="f-lat">Latitude</label><input type="number" id="f-lat" step="0.0001" min="-66" max="66" placeholder="12.97"></div>
+            <div class="field"><label class="label" for="f-lon">Longitude</label><input type="number" id="f-lon" step="0.0001" min="-180" max="180" placeholder="77.59"></div>
+            <div class="field"><label class="label" for="f-off">UTC offset</label><input type="number" id="f-off" step="0.25" min="-12" max="14" placeholder="5.5"></div>
+          </div>
+          <p class="note">North and east are positive. India is UTC +5.5.</p>
+        </div>
+        <p class="err" id="f-err" role="alert"></p>
+        <button class="btn primary" type="submit">Generate birth chart</button>
+        <p class="note">Nothing you enter leaves this device. Your last entry is remembered in this browser, and the Transits tab uses the same chart.</p>
+      </form>
+    </section>
+
+    <section class="panel" id="k-empty">
+      <h2>Your birth chart will appear here</h2>
+      <p class="note">Enter your date, time and place of birth, then click <b>Generate birth chart</b>. The app works out every planet's position for you. Use the time on your birth certificate if you can: the first house changes sign about every two hours.</p>
+    </section>
+    <div class="result" id="k-result" hidden>
+      <section class="panel lifepara" aria-labelledby="life-h">
+        <h2 id="life-h">Your life in one paragraph</h2>
+        <p id="life"></p>
+      </section>
+      <section class="panel" aria-labelledby="chart-h">
+        <div class="charthead">
+          <h2 id="chart-h" style="margin:0">Birth chart</h2>
+          <div class="seg style-seg" role="group" aria-label="Chart style">
+            <button type="button" data-style="north">North Indian</button>
+            <button type="button" data-style="south">South Indian</button>
+          </div>
+        </div>
+        <div class="chartbox">
+          <svg id="k-chart" class="chart"></svg>
+          <dl class="facts" id="facts"></dl>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="points-h">
+        <div class="charthead">
+          <h2 id="points-h" style="margin:0">Your astrology, broken down</h2>
+          <div class="seg" id="zodiacSeg" role="group" aria-label="Zodiac">
+            <button type="button" data-zodiac="vedic">Vedic signs</button>
+            <button type="button" data-zodiac="western">Western signs</button>
+          </div>
+        </div>
+        <p class="note" id="zodiac-note"></p>
+        <div class="points" id="points"></div>
+      </section>
+      <section class="panel" aria-labelledby="house-h">
+        <h2 id="house-h">How to read the chart</h2>
+        <p class="note" style="margin-bottom:8px">Each box is a house, and each house is an area of life. The planets inside a house influence that area. An empty house is normal. In the North Indian chart, the small number is the zodiac sign (1 = Aries to 12 = Pisces), not the house number.</p>
+        <div class="scroll"><table id="house-table"></table></div>
+      </section>
+      <section class="panel" aria-labelledby="graha-h">
+        <h2 id="graha-h">Graha positions</h2>
+        <div class="scroll"><table id="graha-table"></table></div>
+      </section>
+      <section class="panel" aria-labelledby="dasha-h">
+        <h2 id="dasha-h">Vimshottari mahadasha</h2>
+        <div class="scroll"><table id="dasha-table"></table></div>
+      </section>
+      <section class="panel says" aria-labelledby="pred-h">
+        <h2 id="pred-h">What the chart says, in detail</h2>
+        <div id="predictions"></div>
+      </section>
+    </div>
+  </div>
+  <p class="disclaimer muted">Astrology is a tradition, not a science. These readings are offered for reflection, not as certain predictions or as medical, financial or legal advice.</p>
+</main>
+
+<!-- ============ Tab 2: Transits (Gochara house-by-house reader) ============ -->
+<main id="tab-transits" hidden>
+  <section class="card" id="needChart">
+    <h2>Generate your birth chart first</h2>
+    <p class="muted hint">Transits are read against your birth chart. Enter your date, time and place of birth and this tab will use it automatically.</p>
+    <a class="btn primary" href="#birth-chart">Enter birth details</a>
+  </section>
+
+  <div id="transitBody" hidden>
+  <section class="card birth-line">
+    <span id="birthInfo"></span>
+    <a href="#birth-chart">Change birth details</a>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="card">
+    <div class="card-head"><h2><span class="step">1</span> Date to check</h2></div>
+    <div class="date-row">
+      <div class="seg" id="modeSeg">
+        <button data-mode="date" class="active">Specific date</button>
+        <button data-mode="month">Whole month</button>
+      </div>
+      <label class="field" id="dateField">Date <input type="date" id="dateIn"></label>
+      <label class="field hidden" id="monthField">Month <input type="month" id="monthIn"></label>
+      <label class="field">Time <input type="time" id="timeIn" value="12:00"></label>
+      <label class="field">UTC offset
+        <select id="tzIn">
+          <option value="5.5" selected>+5:30 India (IST)</option>
+          <option value="0">+0:00 UTC / UK winter</option>
+          <option value="1">+1:00</option><option value="3">+3:00</option><option value="4">+4:00 Gulf</option>
+          <option value="5.75">+5:45 Nepal</option><option value="8">+8:00 Singapore</option>
+          <option value="10">+10:00 Sydney</option><option value="-5">−5:00 US Eastern</option><option value="-8">−8:00 US Pacific</option>
+        </select>
+      </label>
+      <button class="btn primary" id="calcBtn">Calculate transits</button>
+    </div>
+    <p class="muted hint">Positions are sidereal (Vedic) with Lahiri ayanamsa; Rahu/Ketu are the mean nodes. The time mostly matters for the Moon, which moves about 13° a day.</p>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="step">2</span> Charts</h2>
+        <div class="grow"></div>
+        <div class="seg style-seg" role="group" aria-label="Chart style">
+          <button type="button" data-style="north">North Indian</button>
+          <button type="button" data-style="south">South Indian</button>
+        </div>
+        <div class="seg hidden" id="snapSeg"></div>
+      </div>
+      <div class="charts">
+        <div class="chart-box">
+          <div class="chart-title">Birth chart</div>
+          <svg id="birthChart2" class="chart"></svg>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title" id="transitTitle">Transit chart</div>
+          <svg id="transitChart" class="chart"></svg>
+        </div>
+      </div>
+      <div class="legend muted">Houses are counted from your ascendant (whole-sign). In the North Indian chart the small numbers are sign numbers (1 = Aries … 12 = Pisces); the top diamond is always house 1.
+        <span class="lg slow">Jupiter / Saturn / Rahu / Ketu</span> <span class="lg retro">R = retrograde</span> <span class="lg comb">c = combust</span></div>
+      <div class="table-wrap"><table id="posTable"></table></div>
+    </div>
+
+    <div class="card" id="eventsCard">
+      <div class="card-head"><h2>Changes during the month</h2></div>
+      <div id="events"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Main themes</h2></div>
+      <div id="summary"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>House-by-house reading</h2>
+        <div class="grow"></div>
+        <button class="btn ghost" id="expandBtn">Collapse all</button>
+      </div>
+      <div id="houses"></div>
+    </div>
+
+    <p class="disclaimer muted">These are traditional Vedic astrology (Jyotish) interpretations offered for reflection. They are not certain predictions and are not medical, financial or legal advice.</p>
+  </section>
+  </div>
+</main>
+
+<!-- ============ Tab 3: Rashifal (day / month / year by Moon sign) ============ -->
+<main id="tab-rashifal" class="k" hidden>
+  <section class="panel" style="margin-bottom:14px">
+    <div class="charthead">
+      <h2 id="today-h" style="margin:0">Planets on</h2>
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" id="mode-day" class="active">Day</button>
+        <button type="button" id="mode-month">Month</button>
+        <button type="button" id="mode-year">Year</button>
+      </div>
+    </div>
+    <div class="pick">
+      <div class="field" id="pick-day"><label class="label" for="t-date">Date</label><input type="date" id="t-date" min="1900-01-01" max="2100-12-31"></div>
+      <div class="field" id="pick-month" hidden><label class="label" for="t-month">Month</label><select id="t-month"></select></div>
+      <div class="field" id="pick-year" hidden><label class="label" for="t-year">Year</label><input type="number" id="t-year" min="1900" max="2100" step="1"></div>
+    </div>
+    <div class="chartbox" style="margin-top:14px">
+      <div><div class="seg style-seg" role="group" aria-label="Chart style">
+        <button type="button" data-style="north">North Indian</button>
+        <button type="button" data-style="south">South Indian</button>
+      </div><svg id="r-chart" class="chart"></svg><p class="note" id="transit-note" style="margin-top:8px"></p></div>
+      <div style="min-width:0">
+        <dl class="panchang" id="panchang"></dl>
+        <h3 id="r-events-h">Changes in this period</h3>
+        <p class="note" id="r-events-note" style="margin-bottom:6px"></p>
+        <ul class="events" id="r-events"></ul>
+      </div>
+    </div>
+  </section>
+  <p class="note" style="margin:0 0 10px">Pick your rashi (Moon sign) for the readings below. If you have generated your birth chart, yours is already selected.</p>
+  <div class="rashis" id="rashi-grid"></div>
+  <section class="panel reading" id="reading" aria-live="polite"></section>
+  <p class="disclaimer muted">Period readings follow the classical gochara rules, counting each planet's house from your Moon sign. Offered for reflection, not as advice for decisions.</p>
+</main>
+
+<script src="lib/astronomy-2.1.19.min.js"></script>
+<script src="ephem.js"></script>
+<script src="readings.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+<script src="asteroids.js"></script>
+<script src="points.js"></script>
+<script src="kundli.js"></script>
+</body>
+</html>

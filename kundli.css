@@ -1,0 +1,84 @@
+/* Styles for the My Kundli and Rashifal tabs (scoped under .k), plus the tab bar. Uses the colour tokens from style.css. */
+[hidden] { display: none !important; }
+
+#tabs a { text-decoration: none; padding: 6px 11px; border-radius: 5px; color: var(--text2); white-space: nowrap; }
+#tabs a[aria-current="page"] { background: var(--blue); color: #fff; }
+
+.k h2 { margin: 0 0 10px; }
+.k h3 { font-size: 14px; font-weight: 600; margin: 16px 0 4px; color: #fff; }
+.k .cols { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.k .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.k .result { display: grid; gap: 14px; min-width: 0; }
+
+.k form { display: grid; gap: 12px; }
+.k .field { display: grid; gap: 4px; color: inherit; }
+.k .label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.k .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.k .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.k input[type=text], .k input[type=number], .k input[type=date], .k input[type=time], .k select {
+  width: 100%; min-width: 0; background: var(--panel2); border: 1px solid var(--line2); border-radius: 6px; padding: 7px 8px; }
+.k .check { display: flex; gap: 8px; align-items: center; color: var(--text2); }
+.k .err { color: var(--loss-text); min-height: 1.2em; margin: 0; }
+.k .note { color: var(--muted); margin: 0; line-height: 1.5; }
+
+.k .lifepara { border-color: rgba(232, 182, 76, .5); }
+.k .lifepara h2 { color: var(--gold); }
+.k .lifepara p { font-size: 15px; line-height: 1.75; margin: 0; max-width: 85ch; }
+.k .lifepara b { color: #fff; }
+
+.k .charthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.k .chartbox { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.k .chart { max-width: 380px; }
+.k .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0; }
+.k .facts div { min-width: 0; }
+.k .facts dt, .k .panchang dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.k .facts dd { margin: 0; font-size: 15px; font-weight: 600; color: #fff; }
+.k .facts dd small { display: block; font-weight: 400; font-size: 12px; color: var(--text2); }
+
+.k .points { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 24px; margin-top: 6px; }
+.k .points article { border-top: 1px solid var(--line2); padding: 10px 0 12px; }
+.k .points header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; }
+.k .points h3 { margin: 0; font-size: 15px; }
+.k .points .place { color: var(--gold); font-weight: 600; }
+.k .points p { margin: 4px 0 0; line-height: 1.55; }
+.k .points .about { color: var(--text2); font-style: italic; }
+
+.k .scroll { overflow-x: auto; }
+.k td.wrap { white-space: normal; min-width: 150px; }
+#r-chart { margin-top: 10px; }
+.k .retro { color: var(--warn); font-weight: 600; font-size: 11px; margin-left: 4px; }
+.k td.num, .k th.num { text-align: right; }
+.k tr.now td { font-weight: 600; color: #fff; }
+.k tr.now td:first-child::after { content: " · now"; color: var(--gold); font-size: 11px; }
+.k tr.past td { color: var(--muted); }
+.k tr.next td { font-weight: 600; color: #fff; }
+.k tr.next td:nth-child(3)::after { content: " · next"; color: var(--gold); font-size: 11px; }
+
+.k .says p, .k .says ul, .k .reading p, .k .reading ul { max-width: 80ch; margin: 0 0 8px; line-height: 1.6; }
+.k .says ul, .k .reading ul, .k .events { padding-left: 18px; }
+.k .says li, .k .events li { margin-bottom: 6px; }
+.k .says b, .k .reading b { color: #fff; }
+
+.k .tone { font-size: 12px; font-weight: 600; }
+.k .tone.good { color: var(--gain-text); } .k .tone.mixed { color: var(--warn); } .k .tone.care { color: var(--loss-text); }
+.k .tone::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 6px; }
+
+.k .pick { display: flex; flex-wrap: wrap; gap: 10px; }
+.k .pick .field { width: 170px; max-width: 100%; }
+.k .panchang { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 14px; }
+.k .panchang dd { margin: 0; font-weight: 600; color: #fff; }
+.k .events { margin: 0; line-height: 1.6; }
+.k .rashis { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.k .rashis button { text-align: left; background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; padding: 9px 11px; cursor: pointer; display: grid; gap: 2px; min-width: 0; }
+.k .rashis button[aria-pressed="true"] { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.k .rashis small { color: var(--muted); }
+.k .reading h2 { font-size: 20px; color: var(--gold); margin-bottom: 4px; }
+
+@media (max-width: 860px) {
+  .k .cols, .k .chartbox { grid-template-columns: minmax(0, 1fr); }
+  .k .chart { margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  .k .row3 { grid-template-columns: 1fr 1fr; }
+  .k .facts { grid-template-columns: minmax(0, 1fr); }
+}
